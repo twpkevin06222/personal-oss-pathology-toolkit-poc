@@ -25,8 +25,8 @@ def main():
 
     random.Random(seed).shuffle(stems)
     n_train = int(len(stems) * train_split)
-    splits = {"train": stems[:n_train], "test": stems[n_train:]}
-    assert not set(splits["train"]) & set(splits["test"])
+    splits = {"train": stems[:n_train], "val": stems[n_train:]}
+    assert not set(splits["train"]) & set(splits["val"])
 
     for name, split in splits.items():
         slide_dir = output_dir / name / "slides"

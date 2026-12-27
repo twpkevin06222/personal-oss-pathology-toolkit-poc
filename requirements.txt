@@ -130,7 +130,7 @@ onnxruntime-gpu==1.31.1
 onnxscript==0.7.2
 onnxslim==0.1.99
 opencv-python-headless==5.0.0.93
-openslide-bin @ file:///home/kevinteng/Desktop/dev/serious_project/openslide/packaging/wheelhouse/openslide_bin-4.0.0+vmic.1-py3-none-manylinux_2_38_x86_64.whl
+openslide-bin @ https://github.com/twpkevin06222/openslide/releases/download/v4.0.0-vmic.1/openslide_bin-4.0.0%2Bvmic.1-py3-none-manylinux_2_38_x86_64.whl
 openslide-python==1.4.6
 opentelemetry-api==1.45.1
 opentelemetry-proto==1.45.1

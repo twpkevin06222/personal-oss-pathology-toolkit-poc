@@ -1,0 +1,19 @@
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.onnx
+*.onnx.data
+*.plan
+
+# Training outputs
+runs/
+run/
+run_*/
+mlruns/
+mlflow.db
+logs/
+outputs/
+*.log
+
+__pycache__/

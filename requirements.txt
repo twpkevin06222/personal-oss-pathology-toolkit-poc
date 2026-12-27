@@ -139,6 +139,8 @@ opentelemetry-semantic-conventions==0.66b1
 optuna==5.0.0
 packaging==26.3
 pandas==3.1.0
+patchology==0.1.1
+pathotrain==0.1.1
 pathspec==1.1.1
 peft==0.21.2
 pillow==13.0.0

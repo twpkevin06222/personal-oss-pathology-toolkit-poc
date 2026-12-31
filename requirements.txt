@@ -130,7 +130,7 @@ onnxruntime-gpu==1.31.1
 onnxscript==0.7.2
 onnxslim==0.1.99
 opencv-python-headless==5.0.0.93
-openslide-bin @ https://github.com/twpkevin06222/openslide/releases/download/v4.0.0-vmic.1/openslide_bin-4.0.0%2Bvmic.1-py3-none-manylinux_2_38_x86_64.whl
+openslide-bin @ https://github.com/twpkevin06222/openslide/releases/download/v4.0.1-vmic-mds-mdsx/openslide_bin-4.0.1%2Bvmic.mds.mdsx-py3-none-manylinux_2_38_x86_64.whl
 openslide-python==1.4.6
 opentelemetry-api==1.45.1
 opentelemetry-proto==1.45.1
@@ -139,9 +139,9 @@ opentelemetry-semantic-conventions==0.66b1
 optuna==5.0.0
 packaging==26.3
 pandas==3.1.0
-patchology==0.1.1
-pathoinfer==0.2.1
-pathotrain==0.1.3
+patchology==0.2.1
+pathoinfer==0.2.2
+pathotrain==0.1.4
 pathspec==1.1.1
 peft==0.21.2
 pillow==13.0.0

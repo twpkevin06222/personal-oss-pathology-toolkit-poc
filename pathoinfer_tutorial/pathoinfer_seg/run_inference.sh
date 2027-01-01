@@ -2,7 +2,7 @@
 # Run pathoinfer on the slide(s) in segmentation.yaml. Make the model first:
 # ./export.sh --format trt_fp16
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 
 MODEL=models/TIGER_seg_exp01_fp16_trt   # the same folder as model: in segmentation.yaml
 run() { env -u PYTHONPATH uv run "$@"; }   # uses the repo's .venv; ROS puts packages on PYTHONPATH, keep them out

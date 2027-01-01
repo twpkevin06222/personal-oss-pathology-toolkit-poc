@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fine-tune SAM 3's concept model (text prompts) on PanNuke train; score zero-shot and
 # fine-tuned on test with ConceptTask's validation (text F1 at mask IoU 0.5).
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 export PYTHONPATH= MLFLOW_DISABLE_AGENT_HINT=1 HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 PY="uv run python"
 t=$SECONDS

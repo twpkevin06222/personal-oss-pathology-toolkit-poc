@@ -25,7 +25,7 @@
 # fp8 is calibrated on the training slides in fp8.yaml. It loses accuracy on this model:
 # worst-class Dice against fp32 was 0.73 (in-situ tumor; pathoinfer's parity gate wants 0.97).
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 
 CKPT=/home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/segmentation_TIGER/runs/TIGER_seg_exp01/checkpoints/best.ckpt
 MODEL=models/TIGER_seg_exp01

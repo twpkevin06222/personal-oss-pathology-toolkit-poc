@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Zero-shot SAM 3 interactive baselines (point/box tracker, example boxes) on val and test.
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 export PYTHONPATH= MLFLOW_DISABLE_AGENT_HINT=1
 for split in val test; do
   t=$SECONDS

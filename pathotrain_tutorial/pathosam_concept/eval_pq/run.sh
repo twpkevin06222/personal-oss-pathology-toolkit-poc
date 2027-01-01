@@ -1,7 +1,7 @@
 #!/bin/bash
 # PQ of text prompts: zero-shot SAM 3 vs the fine-tuned concept model (../run/checkpoints/best.ckpt).
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 PY="uv run python"
 for prompts in cell typed; do for split in val test; do
   for model in zeroshot finetuned; do

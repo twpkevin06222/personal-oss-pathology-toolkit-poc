@@ -1,4 +1,4 @@
-import sys, yaml, torch
+import yaml, torch
 from pathotrain.pathovlm import stages, train
 orig = stages.QwenDistillationTrainer._get_last_hidden_state
 def spy(self, model, input_ids, attention_mask, logits_to_keep, **mm):

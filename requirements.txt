@@ -140,7 +140,7 @@ optuna==5.0.0
 packaging==26.3
 pandas==3.1.0
 patchology==0.2.1
-pathoinfer==0.2.3
+pathoinfer==0.2.4
 pathotrain==0.1.4
 pathspec==1.1.1
 peft==0.21.2

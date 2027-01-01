@@ -54,17 +54,14 @@ The first should report that all packages are compatible, the second should prin
 |---|---|---|
 | Segmentation | [TIGER challenge](https://tiger.grand-challenge.org/Home/) | `pathotrain_tutorial/segmentation_TIGER`, `pathoinfer_tutorial/pathoinfer_seg` |
 
-## Run
+## Checks
 
-Put `uv run` in front of a command. It finds `.venv` from any folder in the repo, so there
-is nothing to activate:
+Pull requests are scanned for secrets with Gitleaks and linted with Ruff and ShellCheck. To run
+the same checks before every commit, set this up once per clone:
 
 ```bash
-uv run pathoinfer --help
-cd pathotrain_tutorial/segmentation_TIGER && uv run python train.py config.yaml   # set your data paths in it first
+uvx pre-commit install
 ```
-
-If another environment is active, `uv run` uses that one instead. Run `deactivate` first.
 
 ## Update a package
 

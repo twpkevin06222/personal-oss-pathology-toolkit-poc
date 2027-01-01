@@ -106,7 +106,7 @@ def main() -> None:
     )]  # fmt: skip
     batches = sorted(model["batch"].unique())
     med = model.group_by("format", "batch").agg(pl.col("tiles_per_s").median(), pl.col("peak_vram_gb").max())
-    cell = lambda f, b: med.filter(format=f, batch=b)  # noqa: E731
+    cell = lambda f, b: med.filter(format=f, batch=b)
     out += ["### Model alone, by batch size (tiles/s, peak VRAM)", table(
         ["Format", *(f"Batch {b}" for b in batches)],
         [[f"`{f}`", *(f"{c['tiles_per_s'][0]:.0f}, {c['peak_vram_gb'][0]:.1f} GB" if len(c := cell(f, b)) else "-" for b in batches)] for f in FORMATS],

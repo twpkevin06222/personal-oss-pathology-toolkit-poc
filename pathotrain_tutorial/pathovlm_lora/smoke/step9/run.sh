@@ -1,5 +1,5 @@
 set -e
-cd /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/smoke/step9
+cd /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/smoke/step9 || exit 1
 export MLFLOW_DISABLE_AGENT_HINT=1
 CK=/home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/runs/pathovlm_qwen2b_01/checkpoint-7371
 D=~/Desktop/dataset/pathvqa

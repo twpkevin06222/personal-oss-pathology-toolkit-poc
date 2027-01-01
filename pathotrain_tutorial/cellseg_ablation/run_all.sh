@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prompted SAM 3 on val and test, then three converged trainings, each scored on test.
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 export PYTHONPATH= MLFLOW_DISABLE_AGENT_HINT=1
 for split in val test; do
   uv run python -m pathotrain.cellseg.prompted /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/cellseg_ablation/prompted.yaml --split $split --out /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/cellseg_ablation/prompted_$split.json > /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/cellseg_ablation/prompted_$split.log 2>&1

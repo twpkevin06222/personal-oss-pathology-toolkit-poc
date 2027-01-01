@@ -1,0 +1,3 @@
+shell=bash
+# PYTHONPATH= next to other exports, and loops over one item, are deliberate
+disable=SC1007,SC2043

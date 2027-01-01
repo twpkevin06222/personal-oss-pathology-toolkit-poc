@@ -1,7 +1,7 @@
 # Post-training stages from the qwen3-vl-2b SFT final checkpoint, on PathVQA
 # validation questions (posttrain_train / posttrain_val, split by image), each
 # scored on PathVQA test. A failed stage is logged and the next one runs.
-cd /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_posttrain
+cd /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_posttrain || exit 1
 export MLFLOW_DISABLE_AGENT_HINT=1 HF_HUB_OFFLINE=1
 PY="env -u PYTHONPATH uv run python"
 SFT=/home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/runs/pathovlm_qwen2b_01/checkpoint-7371

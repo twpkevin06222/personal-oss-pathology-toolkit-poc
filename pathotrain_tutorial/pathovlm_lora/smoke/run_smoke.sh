@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Each smoke config in turn: peak GPU memory (nvidia-smi, 1 s), training rate before the first eval, wall time.
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 P=~/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/smoke
 for n in a_4x2_ckpt b_8x1_ckpt c_4x2_nockpt; do
   start=$(date +%s)

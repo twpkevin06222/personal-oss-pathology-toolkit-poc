@@ -6,15 +6,17 @@ slides.
 
 ## Setup
 
-Tested environment:
+### Tested environment
 
-| | |
-|---|---|
-| OS | Ubuntu 24.04.3 LTS (x86_64) |
-| GPU | NVIDIA GeForce RTX 5090, 32 GB |
-| CPU | Intel Core Ultra 7 265K |
-| CUDA | 13.0 |
-| NVIDIA driver | 595.71.05 |
+| **Component** | **Specs** |
+|:---|:---|
+| **OS** | Ubuntu 24.04.3 LTS (x86_64) |
+| **GPU** | NVIDIA GeForce RTX 5090, 32 GB |
+| **CPU** | Intel Core Ultra 7 265K |
+| **CUDA** | 13.0 |
+| **NVIDIA driver** | 595.71.05 |
+
+### Installation
 
 **1. Install [uv](https://docs.astral.sh/uv/)**, if `uv --version` does not work:
 

@@ -1,0 +1,50 @@
+name: probe_r16
+seed: 0
+output_dir: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_posttrain/probe/runs/r16
+mlflow_db: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_posttrain/probe/mlflow.db
+model:
+  name: qwen3-vl-2b
+  image: {}
+adaptation:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  targets:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+prompt:
+  system: null
+  instruction: Answer the question using a single word or phrase.
+data:
+  train: /home/kevinteng/Desktop/dataset/pathvqa/posttrain_train.jsonl
+  val: /home/kevinteng/Desktop/dataset/pathvqa/posttrain_val.jsonl
+  val_max_samples: 1024
+eval:
+  max_samples: 16
+  max_new_tokens: 32
+  batch_size: 16
+trainer:
+  epochs: 1
+  lr: 1.0e-05
+  batch_size: 16
+  accumulate: 1
+  warmup: 0.03
+  weight_decay: 0.0
+  eval_steps: 2
+  logging_steps: 1
+  save_total_limit: 2
+  num_workers: 4
+  grad_checkpointing: true
+checkpoint:
+  monitor: val/closed_acc
+stage:
+  name: rloo
+  parent: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/runs/pathovlm_qwen2b_01/checkpoint-7371
+  args:
+    max_steps: 2
+    num_generations: 8

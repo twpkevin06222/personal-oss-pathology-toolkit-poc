@@ -1,0 +1,7 @@
+# FP8 calibration for export.sh (pathoinfer convert ptq --config).
+precision: fp8
+engine: modelopt
+method: entropy
+calibration:
+  slides: /home/kevinteng/Desktop/dataset/tiger-training/pathotrain_TIGER/train/slides/*.tif
+  tiles: 128

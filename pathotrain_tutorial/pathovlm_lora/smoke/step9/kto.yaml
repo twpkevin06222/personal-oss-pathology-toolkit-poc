@@ -1,0 +1,49 @@
+name: smoke_step9_kto
+seed: 0
+output_dir: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/smoke/step9/runs/kto
+mlflow_db: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/smoke/step9/mlflow.db
+model:
+  name: qwen3-vl-2b
+  image: {}
+adaptation:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  targets:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+prompt:
+  system: null
+  instruction: Answer the question using a single word or phrase.
+data:
+  train: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/smoke/step9/samples/train.jsonl
+  val: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/smoke/step9/samples/val.jsonl
+  val_max_samples: 128
+eval:
+  max_samples: 128
+  max_new_tokens: 32
+  batch_size: 16
+trainer:
+  epochs: 3
+  lr: 0.0002
+  batch_size: 8
+  accumulate: 1
+  warmup: 0.03
+  weight_decay: 0.0
+  eval_steps: 20
+  logging_steps: 5
+  save_total_limit: 2
+  num_workers: 4
+  grad_checkpointing: true
+checkpoint:
+  monitor: val/closed_acc
+stage:
+  name: kto
+  parent: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathovlm_lora/runs/pathovlm_qwen2b_01/checkpoint-7371
+  args:
+    max_steps: 40

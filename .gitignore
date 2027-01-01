@@ -6,6 +6,10 @@
 *.onnx.data
 *.plan
 
+# Exported ONNX and TensorRT models, benchmark tiles
+/pathoinfer_tutorial/pathoinfer_seg/models/
+/pathoinfer_tutorial/pathoinfer_seg/benchmark/tiles.npy
+
 # Training outputs
 runs/
 run/

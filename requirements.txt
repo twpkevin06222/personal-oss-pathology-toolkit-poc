@@ -44,7 +44,7 @@ dynamic-network-architectures==0.4.4
 einops==0.8.2
 fastapi==0.162.0
 fastslide==0.8.3
-filelock==4.2.4
+filelock==4.7.0
 flask==3.1.3
 flask-cors==6.0.5
 flatbuffers==25.12.19
@@ -90,9 +90,9 @@ markupsafe==3.0.4
 matplotlib==3.11.2
 mdurl==0.1.2
 ml-dtypes==0.5.4
-mlflow==3.17.2
-mlflow-skinny==3.17.2
-mlflow-tracing==3.17.2
+mlflow==3.19.0
+mlflow-skinny==3.19.0
+mlflow-tracing==3.19.0
 mpmath==1.3.0
 multidict==7.2.1
 multiprocess==0.70.19
@@ -132,10 +132,10 @@ onnxslim==0.1.99
 opencv-python-headless==5.0.0.93
 openslide-bin @ https://github.com/twpkevin06222/openslide/releases/download/v4.0.1-vmic-mds-mdsx/openslide_bin-4.0.1%2Bvmic.mds.mdsx-py3-none-manylinux_2_38_x86_64.whl
 openslide-python==1.4.6
-opentelemetry-api==1.45.1
+opentelemetry-api==1.46.2
 opentelemetry-proto==1.45.1
-opentelemetry-sdk==1.45.1
-opentelemetry-semantic-conventions==0.66b1
+opentelemetry-sdk==1.46.2
+opentelemetry-semantic-conventions==0.67b2
 optuna==5.0.0
 packaging==26.3
 pandas==3.1.0
@@ -157,8 +157,8 @@ protobuf==6.33.6
 psutil==7.2.2
 pulp==3.3.2
 py-cpuinfo==9.0.0
-pyarrow==25.0.1
-pyasn1==0.6.4
+pyarrow==26.0.1
+pyasn1==0.6.5
 pyasn1-modules==0.4.2
 pybind11==3.1.0
 pycocotools==2.0.11
@@ -172,6 +172,7 @@ pyparsing==3.3.3
 pyproj==3.8.0
 pytest==9.1.1
 python-dateutil==2.9.0.post0
+python-multipart==0.0.37
 python-discovery==1.9.4
 python-dotenv==1.2.4
 python-rapidjson==1.26
@@ -193,7 +194,7 @@ six==1.17.0
 skops==0.16.0
 smmap==5.0.3
 sqlalchemy==2.1.6
-sqlparse==0.6.0
+sqlparse==0.6.1
 starlette==1.10.0
 supervision==0.31.3
 sympy==1.14.0

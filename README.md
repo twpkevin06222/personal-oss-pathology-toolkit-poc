@@ -6,13 +6,17 @@ slides.
 
 ## Setup
 
-You need:
+Tested environment:
 
-- Linux x86_64 with glibc 2.38 or newer, such as Ubuntu 24.04 (`ldd --version` shows yours)
-- an NVIDIA GPU with a driver that supports CUDA 13
-- [uv](https://docs.astral.sh/uv/)
+| | |
+|---|---|
+| OS | Ubuntu 24.04.3 LTS (x86_64) |
+| GPU | NVIDIA GeForce RTX 5090, 32 GB |
+| CPU | Intel Core Ultra 7 265K |
+| CUDA | 13.0 |
+| NVIDIA driver | 595.71.05 |
 
-**1. Install uv**, if `uv --version` does not work:
+**1. Install [uv](https://docs.astral.sh/uv/)**, if `uv --version` does not work:
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh

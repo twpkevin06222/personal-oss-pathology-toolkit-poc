@@ -1,0 +1,50 @@
+# pathoinfer run: the segmentation model exported by export.sh, on one validation slide.
+task: segmentation
+model: models/TIGER_seg_exp01_fp16_trt           # folder written by the export step (model.onnx + model_card.json)
+slides: /home/kevinteng/Desktop/dataset/tiger-training/pathotrain_TIGER/val/slides/TCGA-A2-A0T2-01Z-00-DX1.29A5C4C8-6AE8-44EE-98C2-ACBCBFBE9D60.tif
+# Other ways to list slides (a bare directory is not accepted):
+#   slides: /home/kevinteng/Desktop/dataset/tiger-training/pathotrain_TIGER/val/slides/*.tif
+#   slides: slides.txt            # one path per line
+resume: true                      # rerunning skips slides already finished with these settings
+
+tiling:
+  backend: openslide
+  icc: false                       # applied only if the card asks for it
+  overlap: 0                   # null: the card's recommended_overlap (0.25)
+  min_tissue_fraction: 0.5
+  tissue: {method: triangle}
+  artifacts: {pen: true, blur: false}
+
+runtime:
+  device: auto                    # cuda if available
+  batch_size: 32
+  tensorrt: false                 # ONNX models only: true tries ONNX Runtime's TensorRT EP (needs TensorRT 10). A plan folder (convert trt) always runs on TensorRT
+  autocast: null                  # PyTorch models only
+
+loader:
+  num_workers: 4
+  prefetch_factor: 2
+
+segmentation:
+  output_mpp: 6.0
+  simplify_px: 1.5
+  smooth: 1
+  min_area_um2: 50
+  fill_holes_um2: 100
+  connectivity: 8
+  background_classes: [rest]          # e.g. [rest]: counted as background
+  class_map: {tumor: invasive tumor, stroma: [inflamed stroma, tumor-associated stroma]} # e.g. {tumor: invasive tumor, stroma: [inflamed stroma, tumor-associated stroma]}
+
+outputs:
+  dir: outputs
+  geojson: true                   # <slide>.geojson.gz, opens in QuPath
+  gzip: true
+  per_class: false
+  parquet: true                   # <slide>.objects.parquet and <slide>.summary.parquet
+  summary_format: json         # or json: <slide>.summary.json, class name -> numbers
+  geoparquet: false
+  tiff: true                      # <slide>.labels.tiff, label map as a pyramidal TIFF
+  overlay: true                   # <slide>.overlay.png: the slide with the polygons filled
+  overlay_mpp: 6.0                # its resolution, µm per px
+
+class_colors: {}

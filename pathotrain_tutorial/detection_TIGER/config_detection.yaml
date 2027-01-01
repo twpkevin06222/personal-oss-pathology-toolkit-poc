@@ -1,0 +1,63 @@
+name: TIGER_det_exp01
+seed: 0
+output_dir: runs/TIGER_det_exp01  # one per experiment; a changed config here is refused
+mean: IMAGENET_MEAN  # RF-DETR's DINOv2 backbone was trained on ImageNet statistics
+std: IMAGENET_STD
+
+model:
+  name: rfdetr:nano  # 384 px; or rfdetr:small (512), medium (576), large (704)
+  num_classes: 1
+task:
+  warmup_epochs: 1  # linear warmup, then cosine decay to 0
+  class_names: [lymphocyte]  # val/ap_lymphocyte
+trainer:
+  max_epochs: 50
+  precision: bf16-mixed
+  devices: auto
+  log_interval: epoch
+  # grad_clip defaults to 0.1 (RF-DETR's)
+early_stopping:
+  patience: 10  # on val/map
+# Class-weighted tile sampling (training only; validation still sees every tile once).
+# Off while commented out: each epoch then draws every training tile once, shuffled.
+# Works with on-the-fly tiling: the boxes per class in each tile are counted when the slides
+# are tiled at startup, and pixels are read from the slide only when a tile is drawn.
+# Not useful with the settings below as they are: with one class and min_objects: 1, every
+# tile gets the same weight, and drawing with replacement shows only ~63% of the tiles per
+# epoch. It helps when
+#   - class_map has several classes: power and max_ratio then favour the rare ones, or
+#   - data.min_objects is 0, which also keeps tiles without cells (46% of the tiles in a
+#     12-slide check): background then sets their share of the draws.
+# To use it, uncomment from "sampling:" down and set a new name and output_dir above (a
+# changed config is refused in an existing run folder).
+# sampling:
+#   power: 0.5         # 0 keeps the class shares as they are, 1 rebalances the most
+#   max_ratio: 10      # a rare class is weighted at most this many times the commonest one
+#   background: null   # share of draws from tiles without cells, e.g. 0.1; null keeps
+#                      # theirs. Needs data.min_objects: 0
+#   num_samples: null  # tiles drawn per epoch, with replacement (rare tiles repeat);
+#                      # null = the number of training tiles
+#   by_area: false     # only for tiles saved to disk; fails with on-the-fly tiling
+loader:
+  batch_size: 16
+  num_workers: 8
+  multiprocessing_context: forkserver  # fresh workers; a forked run once hung at startup
+
+data:
+  roi_class: roi
+  # Most cell ROIs are smaller than a tile (median ~140 px): tiles only need to overlap
+  # one, and pixels outside it are painted white so unannotated cells stay hidden.
+  roi_fill: [255, 255, 255]
+  min_box_visibility: 0.6  # keep a cell cut by the tile edge if 60% of its box shows
+  min_objects: 1
+  class_map:
+    lymphocytes and plasma cells: 0
+  # Built by preprocess_detection.py. Lymphocyte boxes are ~18 px at 0.5 um/px.
+  train:
+    slides: [/home/kevinteng/Desktop/dataset/tiger-training/pathotrain_TIGER_cells/train/slides]
+    annotations: [/home/kevinteng/Desktop/dataset/tiger-training/pathotrain_TIGER_cells/train/annotations]
+    tiling: {tile_size: 384, tile_mpp: 0.5, tile_overlap: 0.5, tissue_overlap: 0.01}
+  val:
+    slides: [/home/kevinteng/Desktop/dataset/tiger-training/pathotrain_TIGER_cells/val/slides]
+    annotations: [/home/kevinteng/Desktop/dataset/tiger-training/pathotrain_TIGER_cells/val/annotations]
+    tiling: {tile_size: 384, tile_mpp: 0.5, tile_overlap: 0.0, tissue_overlap: 0.01}

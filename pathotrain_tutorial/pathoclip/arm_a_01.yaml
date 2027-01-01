@@ -1,0 +1,47 @@
+name: pathoclip_arm_a
+seed: 0
+output_dir: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathoclip/runs/arm_a_01
+mlflow_db: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathoclip/mlflow.db
+model:
+  name: siglip2-base-224
+adaptation:
+  type: lora
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  targets:
+  - q_proj
+  - k_proj
+  - v_proj
+  - out_proj
+data:
+  train: ~/Desktop/dataset/arch/train.jsonl
+  val: ~/Desktop/dataset/arch/val.jsonl
+eval:
+  test: ~/Desktop/dataset/crc_he_100k/CRC-VAL-HE-7K
+  train: null
+  template: an H&E image of {}.
+  prompts:
+    ADI: an H&E image of adipose tissue.
+    BACK: an H&E image of background.
+    DEB: an H&E image of debris.
+    LYM: an H&E image of lymphocytes.
+    MUC: an H&E image of mucus.
+    MUS: an H&E image of smooth muscle.
+    NORM: an H&E image of normal colon mucosa.
+    STR: an H&E image of cancer-associated stroma.
+    TUM: an H&E image of colorectal adenocarcinoma epithelium.
+  batch_size: 64
+  num_workers: 4
+task:
+  lr: 0.0001
+  weight_decay: 0.0
+  warmup_epochs: 0.5
+trainer:
+  max_epochs: 10
+  precision: bf16-mixed
+loader:
+  batch_size: 64
+  num_workers: 8
+checkpoint:
+  monitor: val/recall_mean

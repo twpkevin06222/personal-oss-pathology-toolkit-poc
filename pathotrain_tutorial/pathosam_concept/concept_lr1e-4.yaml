@@ -1,0 +1,58 @@
+name: pathosam-concept
+seed: 0
+mlflow_db: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathosam_concept/mlflow.db
+output_dir: /home/kevinteng/Desktop/dev/testing/personal-oss-pathology-toolkit-demo/pathotrain_tutorial/pathosam_concept/run_lr1e-4_v2
+task_type: concept
+task:
+  phrases:
+    0:
+    - cell
+    - nucleus
+    - nuclei
+    5:
+    - neoplastic cell
+    - tumour cell
+    - tumor cell
+  absent_share: 0.2
+  cls: 2.0
+  l1: 5.0
+  giou: 2.0
+  focal: 20.0
+  dice: 1.0
+  presence: 1.0
+  min_size: 10
+  threshold: 0.5
+  lr: 0.0001
+  weight_decay: 0.01
+  warmup_epochs: 0.5
+trainer:
+  max_epochs: 10
+  precision: bf16-mixed
+checkpoint:
+  monitor: val/text_f1
+  mode: max
+augmentation:
+  n: 2
+  m: 5
+loader:
+  batch_size: 4
+  num_workers: 8
+val_loader:
+  batch_size: 8
+data:
+  train:
+    images: /home/kevinteng/Desktop/dataset/pannuke_split/train/images
+    instances: /home/kevinteng/Desktop/dataset/pannuke_split/train/inst_masks
+    types: /home/kevinteng/Desktop/dataset/pannuke_split/train/sem_masks
+    image_prefix: img_
+    instance_prefix: inst_
+    type_prefix: sem_
+    contours: true
+  val:
+    images: /home/kevinteng/Desktop/dataset/pannuke_split/val/images
+    instances: /home/kevinteng/Desktop/dataset/pannuke_split/val/inst_masks
+    types: /home/kevinteng/Desktop/dataset/pannuke_split/val/sem_masks
+    image_prefix: img_
+    instance_prefix: inst_
+    type_prefix: sem_
+    contours: true

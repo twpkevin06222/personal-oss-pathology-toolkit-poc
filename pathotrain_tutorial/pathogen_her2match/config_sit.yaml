@@ -1,0 +1,42 @@
+name: her2_sit01
+seed: 0
+output_dir: runs/her2_sit01  # one per experiment; a changed config here is refused
+
+model:
+  name: sit  # SiT with rectified flow
+  vae: stabilityai/sd-vae-ft-mse
+  size: B  # 130M parameters (138M with the REPA projector)
+  patch_size: 2  # 512 px crop -> 64 x 64 latent -> 32 x 32 tokens
+  repa:
+    encoder: midnight-12k  # frozen; sees the IHC tile at 448 px, 32 x 32 patches
+    depth: 4
+    weight: 0.5
+    image: target  # or source, if Midnight's IHC features turn out weak
+task:
+  lr: 1.0e-4
+  warmup_epochs: 1
+  sampler: euler
+  sample_steps: 25
+  sample_batches: 4  # 32 val tiles sampled per epoch for val/psnr and val/ssim
+trainer:
+  max_epochs: 100  # ~10 min per epoch on one RTX 5090 (REPA adds ~3)
+  precision: bf16-mixed
+  log_interval: epoch
+early_stopping:
+  patience: 20  # on val/ssim
+loader:
+  batch_size: 8
+  num_workers: 8
+
+data:
+  crop: 512
+  cache: true  # VAE latents encoded once (built: ~/.cache/pathotrain/latents/e5885ebe932aaed2, 5.7 GB)
+  train:
+    source: [/home/kevinteng/Desktop/dataset/her2match_dataset/HE/train]
+    target: [/home/kevinteng/Desktop/dataset/her2match_dataset/IHC/train]
+  val:
+    source: [/home/kevinteng/Desktop/dataset/her2match_dataset/HE/val]
+    target: [/home/kevinteng/Desktop/dataset/her2match_dataset/IHC/val]
+  test:  # scored only by: python -m pathotrain.pathogen.eval runs/<exp>/checkpoints/best.ckpt --config <this file>
+    source: [/home/kevinteng/Desktop/dataset/her2match_dataset/HE/test]
+    target: [/home/kevinteng/Desktop/dataset/her2match_dataset/IHC/test]

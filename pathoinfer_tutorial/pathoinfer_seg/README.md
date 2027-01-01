@@ -25,8 +25,7 @@ same output ([benchmark](#5-benchmark)).
 | `benchmark/` | Written by the benchmark |
 
 Set up the environment first: see the [main README](../../README.md). `uv run` finds the
-repo's `.venv` from this folder. If ROS is on your `PYTHONPATH`, run `unset PYTHONPATH`
-before the commands below; the two `.sh` scripts do it themselves.
+repo's `.venv` from this folder.
 
 ## 1. Export the model
 

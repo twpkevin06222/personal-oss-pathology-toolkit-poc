@@ -1,0 +1,9 @@
+[lint]
+extend-select = ["S"]  # security rules
+ignore = [
+    "I001",    # import order: the profiling scripts time their imports
+    "SIM115",  # short scripts that open a file once
+    "S101",    # assert
+    "S311",    # random is used for splits and sampling, not secrets
+    "S603",    # subprocess with fixed arguments
+]

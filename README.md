@@ -54,6 +54,15 @@ The first should report that all packages are compatible, the second should prin
 |---|---|---|
 | Segmentation | [TIGER challenge](https://tiger.grand-challenge.org/Home/) | `pathotrain_tutorial/segmentation_TIGER`, `pathoinfer_tutorial/pathoinfer_seg` |
 
+## Checks
+
+Pull requests are scanned for secrets with Gitleaks and linted with Ruff and ShellCheck. To run
+the same checks before every commit, set this up once per clone:
+
+```bash
+uvx pre-commit install
+```
+
 ## Update a package
 
 Change its version in `requirements.txt`, then repeat steps 3 and 4.

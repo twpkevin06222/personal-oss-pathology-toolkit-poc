@@ -58,9 +58,7 @@ uv run pathoinfer --help
 cd pathotrain_tutorial/segmentation_TIGER && uv run python train.py config.yaml   # set your data paths in it first
 ```
 
-- **ROS users:** ROS puts its own packages on `PYTHONPATH`, and they can clash with these. Run
-  `unset PYTHONPATH` first.
-- **Another environment is active:** `uv run` uses that one instead. Run `deactivate` first.
+If another environment is active, `uv run` uses that one instead. Run `deactivate` first.
 
 ## Update a package
 

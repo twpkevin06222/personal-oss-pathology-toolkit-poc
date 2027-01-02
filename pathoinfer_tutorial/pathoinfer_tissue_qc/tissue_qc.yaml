@@ -1,0 +1,34 @@
+# pathoinfer run: TissueQC on one slide.
+task: segmentation
+model: models/TissueQC              # written by export.sh
+slides: /home/kevinteng/Desktop/dataset/tiger-training/pathotrain_TIGER/val/slides/TCGA-D8-A1JG-01Z-00-DX1.BA6D5CC7-3A9B-4D17-A86A-B159D345A216.tif
+# A glob (/path/to/slides/*.tif) or a slides.txt with one path per line also works.
+resume: true
+
+tiling:
+  icc: false
+  overlap: 0
+  min_tissue_fraction: 0.25
+  # Send the whole slide to the model: the default tissue finder skips pale fat.
+  # Both thresholds are needed: min_saturation (default 7) overrides a lower fixed_threshold.
+  tissue: {method: fixed, fixed_threshold: -1, min_saturation: -1, remove_dark_objects: false}
+  artifacts: {pen: false, blur: false}   # the model finds these; do not remove them first
+
+runtime:
+  batch_size: 32
+  tensorrt: false
+
+segmentation:
+  output_mpp: 2.0
+  simplify_px: 1.5
+  smooth: 1
+  min_area_um2: 50
+  fill_holes_um2: 100
+  connectivity: 8
+  background_classes: [tissue]
+
+outputs:
+  dir: outputs
+  summary_format: json
+  tiff: true                        # label map: 2 artifact, 0 everything else
+  overlay: true

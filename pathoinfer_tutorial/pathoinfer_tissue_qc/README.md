@@ -113,8 +113,10 @@ Run it again (about 7 minutes; keep the GPU free):
 ```bash
 for f in onnx_fp16 trt_fp16 trt_fp8; do ./export.sh --format $f; done
 uv run python -m pathoinfer.benchmark models/TissueQC \
-  --slides "/path/to/val/slides/*.tif" --exclude trt onnx_fp8 --out benchmark/benchmark.csv
+  --slides "/path/to/val/slides/*.tif" --exclude trt onnx_fp8 --out benchmark/rerun.csv
 ```
+
+`--out` must be a new file: the benchmark stops if it already exists.
 
 Run `export.sh` first. The benchmark converts missing formats itself, but without the fix below.
 

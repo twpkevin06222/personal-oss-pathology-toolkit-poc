@@ -53,6 +53,7 @@ The first should report that all packages are compatible, the second should prin
 | Task | Data source | Used in |
 |---|---|---|
 | Segmentation | [TIGER challenge](https://tiger.grand-challenge.org/Home/) | `pathotrain_tutorial/segmentation_TIGER`, `pathoinfer_tutorial/pathoinfer_seg` |
+| Tissue QC (inference only) | TIGER slides, model [JaumeLab/TissueQC](https://huggingface.co/JaumeLab/TissueQC) | `pathoinfer_tutorial/pathoinfer_tissue_qc` |
 
 ## Checks
 

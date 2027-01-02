@@ -8,6 +8,7 @@
 
 # Exported ONNX and TensorRT models, benchmark tiles
 /pathoinfer_tutorial/pathoinfer_seg/models/
+/pathoinfer_tutorial/pathoinfer_tissue_qc/models/
 /pathoinfer_tutorial/pathoinfer_seg/benchmark/tiles.npy
 
 # Training outputs
